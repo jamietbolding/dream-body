@@ -42,8 +42,12 @@
   body{background:linear-gradient(180deg,#4f63e0 0%,#6c4bef 45%,#8a5cf6 72%,#b8f34d 135%) fixed;
     color:var(--text);font-family:var(--font);
     display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
-  main{width:100%;max-width:440px;min-height:100%;padding:24px 20px 28px;
+  /* Fixed app shell: header on top, tab bar pinned at the bottom, only the view between them scrolls */
+  body{overflow:hidden}
+  main{width:100%;max-width:440px;height:100%;height:100dvh;overflow:hidden;
+    padding:20px 20px max(16px,env(safe-area-inset-bottom));
     display:flex;flex-direction:column;align-items:center}
+  .logo{flex:none}
   .logo{display:flex;align-items:center;gap:12px;font:400 32px/1 var(--display);
     text-transform:uppercase;letter-spacing:.5px;color:var(--accent)}
   .logo i{font-style:normal;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
@@ -51,10 +55,13 @@
     background:linear-gradient(160deg,#5b7be8,#7a5cf5 60%,#b08cf8);
     box-shadow:0 6px 16px rgba(23,22,58,.35),inset 0 1px 0 rgba(255,255,255,.35)}
   .tag{color:var(--muted);font-size:16px;font-weight:600;margin-top:12px;text-align:center}
-  .view{display:none;flex:1;width:100%;flex-direction:column;align-items:center}
+  .view{display:none;flex:1 1 0;min-height:0;width:100%;flex-direction:column;align-items:center;
+    overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:4px}
+  .view::-webkit-scrollbar{display:none}
+  .view>*{flex-shrink:0}
   .view.on{display:flex}
 
-  .wheel-wrap{position:relative;width:min(84vw,340px);aspect-ratio:1;margin:30px 0 22px}
+  .wheel-wrap{position:relative;width:min(84vw,340px,42dvh);aspect-ratio:1;margin:28px 0 20px}
   #wheel{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.72,.1,1);
     filter:drop-shadow(0 12px 30px rgba(0,0,0,.45))}
   #wheel text{font:400 11px var(--display);text-transform:uppercase;letter-spacing:.3px}
@@ -82,7 +89,7 @@
   h1{font:400 40px/1.04 var(--display);text-transform:uppercase;margin-top:12px;text-align:center}
   .tip{background:var(--bg);color:var(--text);font-size:14px;font-weight:600;margin-top:12px;
     padding:8px 16px;border-radius:999px;text-align:center}
-  .stage{position:relative;width:min(78vw,310px);aspect-ratio:1;margin:20px 0 8px}
+  .stage{position:relative;width:min(78vw,310px,40dvh);aspect-ratio:1;margin:20px 0 8px}
   .stage svg{position:absolute;inset:0;width:100%;height:100%}
   #ringBg{fill:var(--bg);stroke:var(--surface);stroke-width:10}
   #ring{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;
@@ -99,7 +106,7 @@
 
   /* dream body builder */
   #vDream h1{font-size:34px;margin-top:22px}
-  #avatar{width:min(54vw,215px);margin:10px 0 4px;overflow:visible}
+  #avatar{width:min(54vw,215px,27dvh);margin:10px 0 4px;overflow:visible}
   #avatar *{stroke-linecap:round;stroke-linejoin:round}
   #focusRows{width:100%}
   .frow{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:9px 14px;margin-top:7px}
@@ -118,15 +125,48 @@
   .pips i{width:20px;height:8px;border-radius:99px;background:rgba(23,22,58,.45)}
   .pips i.on{background:var(--accent)}
 
+  /* tab bar */
+  #tabs{flex:none;display:flex;gap:6px;width:100%;height:68px;background:var(--bg);border-radius:24px;
+    padding:6px;margin-top:12px}
+  #tabs[hidden]{display:none}
+  #tabs button{flex:1 1 0;min-width:0;height:100%;background:transparent;color:var(--muted);
+    font:700 12px/1 var(--font);text-transform:none;letter-spacing:0;padding:0 4px;border-radius:18px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+    transition:background-color .15s,color .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  #tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #tabs button[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+
+  /* journey */
+  .streak{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:22px;
+    background:var(--bg);border-radius:26px;padding:20px}
+  .streak .flame{font-size:52px}
+  .streak b{font:400 88px/.9 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+  .streak .lbl{font:400 24px/1.05 var(--display);text-transform:uppercase;letter-spacing:.5px}
+  .stats{display:flex;gap:8px;width:100%;margin-top:14px}
+  .stats div{flex:1;background:var(--bg);border-radius:18px;padding:12px 6px;text-align:center;
+    font-size:12px;font-weight:600;color:var(--muted)}
+  .stats b{display:block;font:400 28px/1.1 var(--display);color:var(--text)}
+  h2{font:400 18px/1 var(--display);text-transform:uppercase;letter-spacing:.6px;align-self:flex-start;margin:20px 0 10px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:100%}
+  .cal div{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:13px;
+    background:linear-gradient(to top,var(--accent) var(--p),rgba(23,22,58,.55) var(--p));border:2px solid transparent}
+  .cal div.hi{color:var(--on-accent)}
+  .cal div.now{border-color:#fff}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+  .badges span{font:400 14px/1 var(--display);text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;
+    border-radius:999px;border:1.5px dashed rgba(255,255,255,.5);color:var(--muted)}
+  .badges span.got{background:var(--accent);border:1.5px solid var(--accent);color:var(--on-accent)}
+
   /* On desktop, present the app inside a phone frame */
   @media (min-width:700px) and (min-height:640px){
     body{background:#0d0c22;align-items:center}
-    main:not(.gal){width:390px;min-height:0;height:min(844px,calc(100vh - 48px));overflow:auto;
-      scrollbar-width:none;border:11px solid #05050f;border-radius:54px;padding-top:34px;
+    main:not(.gal){width:390px;height:min(844px,calc(100vh - 48px));overflow:hidden;
+      border:11px solid #05050f;border-radius:54px;padding-top:34px;padding-bottom:18px;
       background:linear-gradient(180deg,#4f63e0 0%,#6c4bef 45%,#8a5cf6 72%,#b8f34d 135%);
       box-shadow:0 0 0 2px #34325e,0 40px 90px -20px rgba(108,75,239,.55)}
-    main:not(.gal) .wheel-wrap{width:300px}
-    main:not(.gal) .stage{width:270px}
+    main:not(.gal) .wheel-wrap{width:min(300px,38dvh)}
+    main:not(.gal) .stage{width:min(270px,34dvh)}
+    main:not(.gal) #avatar{width:min(190px,24dvh)}
   }
 
   /* dev aid: index.html?gallery shows every exercise's key poses */
@@ -158,7 +198,6 @@
     </div>
     <div class="left"><b id="leftNum">10</b><span id="leftLbl">spins left today</span></div>
     <div class="pips" id="pips"></div>
-    <button class="chip" id="editBtn">Edit my dream body</button>
     <div class="spacer"></div>
     <button class="primary" id="spinBtn">Spin</button>
   </section>
@@ -192,6 +231,28 @@
     <div class="spacer"></div>
     <button class="primary" id="againBtn">Spin again</button>
   </section>
+
+  <!-- Journey -->
+  <section class="view" id="vJourney">
+    <div class="streak"><span class="flame">🔥</span><b id="stNum">0</b><span class="lbl">day<br>streak</span></div>
+    <p class="tag" id="stMsg"></p>
+    <div class="stats">
+      <div><b id="sBest">0</b>Best streak</div>
+      <div><b id="sTotal">0</b>Workouts</div>
+      <div><b id="sPerfect">0</b>Perfect days</div>
+    </div>
+    <h2>Last 14 days</h2>
+    <div class="cal" id="cal"></div>
+    <h2>Streak badges</h2>
+    <div class="badges" id="badges"></div>
+    <div class="spacer"></div>
+  </section>
+
+  <nav id="tabs" hidden>
+    <button id="tDream"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><path d="M5 10h14M12 10v6M8 22l4-6 4 6"/></svg>Dream body</button>
+    <button id="tSpin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>Spin</button>
+    <button id="tJourney"><svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-7-1 2-2 3-3 3 0-3-1-6-4-9 0 4-4 7-4 13 0 4 3 7 7 7z"/></svg>Journey</button>
+  </nav>
 </main>
 
 <script>
@@ -367,7 +428,13 @@ const AREAS = [
 AREAS.forEach(a => a.list.forEach(e => e.area = a.name));
 
 const $ = id => document.getElementById(id);
-const show = id => document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+const TABS = {vDream: 'tDream', vSpin: 'tSpin', vJourney: 'tJourney'};
+const show = id => {
+  document.querySelectorAll('.view').forEach(v => { v.classList.toggle('on', v.id === id); v.scrollTop = 0; });
+  if (!$('tabs')) return;
+  $('tabs').hidden = !(id in TABS) || !store.setup;     // no tabs during setup or a workout
+  for (const v in TABS) $(TABS[v]).setAttribute('aria-current', v === id ? 'page' : 'false');
+};
 
 // ---- Figure rendering ----
 function joints(ex, t) {
@@ -417,14 +484,22 @@ function buildWheel() {
 
 // ---- Saved state: focus levels (0-3 per section) and today's completed spins ----
 const SPINS = 10, KEY = 'dreambody.v1';
-const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-const store = {focus: [1,1,1,1,1], day: today(), done: 0, setup: false};
+const dk = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+const today = () => dk(new Date());
+// hist: completed spins per day, e.g. {"2026-12-1": 4}
+const store = {focus: [1,1,1,1,1], hist: {}, best: 0, setup: false};
 try { Object.assign(store, JSON.parse(localStorage.getItem(KEY)) || {}); } catch {}
+if (store.done && store.day && !store.hist[store.day]) store.hist[store.day] = store.done;  // older saves
+delete store.done; delete store.day;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
-const left = () => {
-  if (store.day !== today()) { store.day = today(); store.done = 0; save(); }  // new day, fresh spins
-  return Math.max(0, SPINS - store.done);
-};
+const doneToday = () => store.hist[today()] || 0;
+const left = () => Math.max(0, SPINS - doneToday());
+// A day keeps the streak alive with at least one finished spin; today doesn't break it until it's over.
+function streak() {
+  const d = new Date(); if (!store.hist[dk(d)]) d.setDate(d.getDate() - 1);
+  let n = 0; while (store.hist[dk(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
 let spinning = false;
 
 function renderLeft() {
@@ -443,7 +518,39 @@ function renderLeft() {
   $('spinBtn').textContent = l ? 'Spin' : 'Done for today';
 }
 setInterval(renderLeft, 1000);
-function goSpin() { buildWheel(); renderLeft(); show('vSpin'); }
+// The wheel is only redrawn when it needs to be (focus changed, or a workout was done),
+// so switching tabs never reshuffles it.
+let wheelDirty = true;
+function goSpin() {
+  if (wheelDirty) { buildWheel(); wheelDirty = false; }
+  renderLeft(); show('vSpin');
+}
+
+// ---- Journey ----
+const BADGES = [3, 7, 14, 30, 60, 100];
+function showJourney() {
+  const s = streak(), t = doneToday(), days = Object.values(store.hist);
+  store.best = Math.max(store.best, s);
+  $('stNum').textContent = s;
+  $('stMsg').textContent = t >= SPINS ? 'Perfect day! All 10 spins done.'
+    : t ? `${t}/10 today. Finish all 10 for a perfect day.`
+    : s ? 'Finish a spin today to keep your streak alive.' : 'Finish one spin today to start your streak.';
+  $('sBest').textContent = store.best;
+  $('sTotal').textContent = days.reduce((p, q) => p + q, 0);
+  $('sPerfect').textContent = days.filter(v => v >= SPINS).length;
+  $('cal').innerHTML = Array.from({length: 14}, (_, i) => {
+    const d = new Date(); d.setDate(d.getDate() - (13 - i));
+    const n = Math.min(SPINS, store.hist[dk(d)] || 0);
+    return `<div class="${n >= 7 ? 'hi' : ''} ${i === 13 ? 'now' : ''}" style="--p:${n * 10}%" title="${n}/10">${d.getDate()}</div>`;
+  }).join('');
+  $('badges').innerHTML = BADGES.map(b => `<span class="${store.best >= b ? 'got' : ''}">${b}-day streak</span>`).join('');
+  show('vJourney');
+}
+const tab = (id, go) => $(id).onclick = () => {
+  if (spinning || $(id).getAttribute('aria-current') === 'page') return;   // ignore taps on the current tab
+  go();
+};
+tab('tDream', () => showDream()); tab('tSpin', () => goSpin()); tab('tJourney', () => showJourney());
 
 // ---- Dream body builder ----
 const LEVELS = ['Skip', 'Tone', 'Build', 'Max'];
@@ -453,24 +560,28 @@ AREAS.forEach((a, i) => {
   row.innerHTML = `<span>${a.name.replace('&', '&amp;')}</span><input type="range" min="0" max="3" step="1" value="${store.focus[i]}"><em>${LEVELS[store.focus[i]]}</em>`;
   row.querySelector('input').oninput = e => {
     store.focus[i] = +e.target.value; row.querySelector('em').textContent = LEVELS[store.focus[i]];
+    wheelDirty = true;
+    if (store.setup && store.focus.some(Boolean)) save();
     $('dreamBtn').disabled = !store.focus.some(Boolean);
     $('dreamBtn').textContent = store.focus.some(Boolean) ? (store.setup ? 'Save my dream body' : 'Start my 10 spins') : 'Pick at least one area';
   };
   $('focusRows').appendChild(row);
 });
 $('dreamBtn').onclick = () => { store.setup = true; save(); goSpin(); };
-$('editBtn').onclick = () => { if (!spinning) showDream(); };
 function showDream() {
   $('dreamBtn').textContent = store.setup ? 'Save my dream body' : 'Start my 10 spins';
-  show('vDream'); requestAnimationFrame(avatarTick);
+  $('dreamBtn').hidden = store.setup;   // after setup, changes save as you go and the tabs do the navigating
+  show('vDream');
+  if (!avatarOn) { avatarOn = true; requestAnimationFrame(avatarTick); }   // never more than one loop
 }
+let avatarOn = false;
 
 // The avatar's proportions follow the focus levels: arms, chest, core, legs, cardio.
 const LIL = [201,184,255], LIME = [184,243,77];
 const mix = t => `rgb(${LIL.map((v, i) => Math.round(v + (LIME[i] - v) * t)).join(',')})`;
 const cur = [0,0,0,0,0];
 function avatarTick(ts) {
-  if (!$('vDream') || !$('vDream').classList.contains('on')) return;
+  if (!$('vDream') || !$('vDream').classList.contains('on')) { avatarOn = false; return; }
   cur.forEach((v, i) => cur[i] = v + (store.focus[i] / 3 - v) * .12);
   const [a, c, k, l, d] = cur, s = ts / 1000, beat = 1.6 + d * 2.4;
   const br = Math.sin(s * beat) * 1.2;                                  // breathing
@@ -542,17 +653,18 @@ $('pauseBtn').onclick = () => {
   if (!paused) endAt = performance.now() + remaining;
   $('pauseBtn').textContent = paused ? 'Resume' : 'Pause';
 };
-function stop() { cancelAnimationFrame(raf); wake?.release?.().catch(() => {}); wake = null; }
+function stop() { wheelDirty = true; cancelAnimationFrame(raf); wake?.release?.().catch(() => {}); wake = null; }
 $('quitBtn').onclick = () => { stop(); goSpin(); };   // quitting doesn't use up a spin
 $('againBtn').onclick = goSpin;
 
 function finish() {
   stop(); beep();
-  store.done = SPINS - left() + 1; save();             // a spin counts once its workout is finished
+  store.hist[today()] = Math.min(SPINS, doneToday() + 1);   // a spin counts once its workout is finished
+  const s = streak(); store.best = Math.max(store.best, s); save();
   const l = left();
-  $('doneMsg').textContent = l
+  $('doneMsg').textContent = (l
     ? `${current.name} done. ${l} spin${l > 1 ? 's' : ''} left today.`
-    : `That's all 10 spins for today. Your dream body is one day closer.`;
+    : `That's all 10 spins for today. Your dream body is one day closer.`) + ` 🔥 ${s}-day streak.`;
   $('againBtn').textContent = l ? 'Next spin' : 'See you tomorrow';
   renderLeft(); show('vDone');
 }
@@ -570,7 +682,8 @@ function beep() {
 // ---- dev aid: ?gallery draws the first two key poses of every exercise ----
 if (location.search.includes('gallery')) {
   document.querySelector('main').className = 'gal';
-  document.querySelector('main').style.maxWidth = 'none';
+  document.body.style.overflow = 'auto';
+  document.querySelector('main').style.cssText = 'max-width:none;height:auto;overflow:visible';
   document.querySelector('main').innerHTML = '<div id="gallery">' + AREAS.flatMap(a => a.list).map(e =>
     `<div><svg class="fig" viewBox="0 0 200 200">${figSVG(e.frames[0], e)}<g class="ghostfig">${figSVG(e.frames[1], e, true)}</g></svg>${e.name}</div>`
   ).join('') + '</div>';
