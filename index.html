@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dream Body</title>
+<meta name="description" content="Spin the wheel for a 60-second home workout. 50 exercises across arms, chest, core, legs and cardio.">
+<meta name="theme-color" content="#4f63e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dream Body">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dream Body">
+<meta property="og:description" content="Spin the wheel for a 60-second home workout.">
+<meta property="og:url" content="https://jamietbolding.github.io/dream-body/">
+<meta property="og:image" content="https://jamietbolding.github.io/dream-body/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jamietbolding.github.io/dream-body/og.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+  /* ---- Brand tokens ---- */
+  :root{
+    --bg:#17163a;            /* deep navy */
+    --surface:#2a2860;
+    --text:#ffffff;
+    --muted:#e4e1ff;
+    --accent:#b8f34d;        /* lime */
+    --accent-2:#6c4bef;      /* purple */
+    --lilac:#c9b8ff;
+    --on-accent:#17163a;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --display:"Anton",Impact,"Arial Narrow Bold",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:linear-gradient(180deg,#4f63e0 0%,#6c4bef 45%,#8a5cf6 72%,#b8f34d 135%) fixed;
+    color:var(--text);font-family:var(--font);
+    display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+  main{width:100%;max-width:440px;min-height:100%;padding:24px 20px 28px;
+    display:flex;flex-direction:column;align-items:center}
+  .logo{display:flex;align-items:center;gap:12px;font:400 32px/1 var(--display);
+    text-transform:uppercase;letter-spacing:.5px;color:var(--accent)}
+  .logo i{font-style:normal;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    font-size:25px;letter-spacing:-1px;
+    background:linear-gradient(160deg,#5b7be8,#7a5cf5 60%,#b08cf8);
+    box-shadow:0 6px 16px rgba(23,22,58,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+  .tag{color:var(--muted);font-size:16px;font-weight:600;margin-top:12px;text-align:center}
+  .view{display:none;flex:1;width:100%;flex-direction:column;align-items:center}
+  .view.on{display:flex}
+
+  .wheel-wrap{position:relative;width:min(84vw,340px);aspect-ratio:1;margin:30px 0 22px}
+  #wheel{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.72,.1,1);
+    filter:drop-shadow(0 12px 30px rgba(0,0,0,.45))}
+  #wheel text{font:400 11px var(--display);text-transform:uppercase;letter-spacing:.3px}
+  .pointer{position:absolute;left:50%;top:-12px;transform:translateX(-50%);
+    width:0;height:0;border:14px solid transparent;border-top:26px solid var(--text);
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));z-index:2}
+
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
+  .chip{font:600 14px/1 var(--font);text-transform:none;letter-spacing:0;padding:10px 14px;
+    background:var(--bg);color:var(--text);border:1.5px solid var(--bg);
+    display:inline-flex;align-items:center;gap:7px}
+  .chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent))}
+  .chip[aria-pressed="false"]{background:transparent;border:1.5px dashed rgba(255,255,255,.55);color:var(--muted)}
+  .chip[aria-pressed="false"]::before{background:transparent;border:1.5px solid rgba(255,255,255,.55)}
+
+  button{font:400 21px/1 var(--display);text-transform:uppercase;letter-spacing:.8px;
+    border:0;border-radius:999px;cursor:pointer;padding:18px 28px;color:var(--on-accent)}
+  .primary{width:100%;background:var(--accent);box-shadow:0 12px 26px -12px rgba(23,22,58,.7)}
+  .primary:disabled{opacity:.6;cursor:default}
+  .ghost{background:var(--bg);color:var(--text)}
+  .spacer{flex:1}
+
+  .eyebrow{margin-top:24px;background:var(--accent);color:var(--on-accent);border-radius:999px;
+    font:800 11px/1 var(--font);letter-spacing:1.2px;text-transform:uppercase;padding:7px 12px}
+  h1{font:400 40px/1.04 var(--display);text-transform:uppercase;margin-top:12px;text-align:center}
+  .tip{background:var(--bg);color:var(--text);font-size:14px;font-weight:600;margin-top:12px;
+    padding:8px 16px;border-radius:999px;text-align:center}
+  .stage{position:relative;width:min(78vw,310px);aspect-ratio:1;margin:20px 0 8px}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%}
+  #ringBg{fill:var(--bg);stroke:var(--surface);stroke-width:10}
+  #ring{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;
+    transform:rotate(-90deg);transform-origin:center}
+  #fig{padding:17%}
+  .fig *{fill:none;stroke:var(--text);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+  .fig .back{stroke:#8f8ad0}
+  .fig .head{fill:var(--accent);stroke:none}
+  .fig .floor{stroke:var(--surface);stroke-width:4}
+  .time{font:400 76px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:1px;margin-top:6px}
+  .row{display:flex;gap:12px;width:100%;margin-top:16px}
+  .row button{flex:1}
+  .big{font-size:72px;margin-top:70px}
+
+  /* On desktop, present the app inside a phone frame */
+  @media (min-width:700px) and (min-height:640px){
+    body{background:#0d0c22;align-items:center}
+    main:not(.gal){width:390px;min-height:0;height:min(844px,calc(100vh - 48px));overflow:auto;
+      scrollbar-width:none;border:11px solid #05050f;border-radius:54px;padding-top:34px;
+      background:linear-gradient(180deg,#4f63e0 0%,#6c4bef 45%,#8a5cf6 72%,#b8f34d 135%);
+      box-shadow:0 0 0 2px #34325e,0 40px 90px -20px rgba(108,75,239,.55)}
+    main:not(.gal) .wheel-wrap{width:300px}
+    main:not(.gal) .stage{width:270px}
+  }
+
+  /* dev aid: index.html?gallery shows every exercise's key poses */
+  #gallery{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:8px;width:100%;background:var(--bg)}
+  #gallery div{font:600 9px var(--font);text-align:center}
+  #gallery .ghostfig *{stroke:var(--accent);opacity:.55}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><i>DB</i>Dream Body</div>
+
+  <!-- Spin -->
+  <section class="view on" id="vSpin">
+    <p class="tag">Spin for your 60-second home workout</p>
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <svg id="wheel" viewBox="-160 -160 320 320"></svg>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="spacer"></div>
+    <button class="primary" id="spinBtn">Spin</button>
+  </section>
+
+  <!-- Workout -->
+  <section class="view" id="vWork">
+    <div class="eyebrow" id="exArea"></div>
+    <h1 id="exName"></h1>
+    <p class="tip" id="exTip"></p>
+    <div class="stage">
+      <svg viewBox="0 0 300 300">
+        <circle id="ringBg" cx="150" cy="150" r="140"/>
+        <circle id="ring" cx="150" cy="150" r="140"/>
+      </svg>
+      <svg id="fig" class="fig" viewBox="0 0 200 200"></svg>
+    </div>
+    <div class="time" id="time">1:00</div>
+    <div class="spacer"></div>
+    <div class="row">
+      <button class="ghost" id="quitBtn">Quit</button>
+      <button class="primary" id="pauseBtn">Pause</button>
+    </div>
+  </section>
+
+  <!-- Done -->
+  <section class="view" id="vDone">
+    <div class="big">💪</div>
+    <h1>Workout complete!</h1>
+    <p class="tag" id="doneMsg"></p>
+    <div class="spacer"></div>
+    <button class="primary" id="againBtn">Spin again</button>
+  </section>
+</main>
+
+<script>
+const DURATION = 60; // seconds
+
+/* ---- Stick-figure poses (200x200 box, floor at y≈180) ----
+   Joints: h head, n neck, p hips, le/re elbows, lh/rh hands, lk/rk knees, lf/rf feet */
+const S = {h:[100,38],n:[100,54],p:[100,110],le:[86,80],lh:[82,106],re:[114,80],rh:[118,106],
+           lk:[93,145],lf:[90,180],rk:[107,145],rf:[110,180]};
+const P = o => ({...S, ...o});
+// side-view helper: fills in the far-side limb just behind the near one
+const D = o => { const r = {...o};
+  [['le','re'],['lh','rh'],['lk','rk'],['lf','rf']].forEach(([a,b]) => { if (!r[b] && r[a]) r[b] = [r[a][0]+4, r[a][1]+1]; });
+  return r; };
+const sh = (p, dx, dy) => Object.fromEntries(Object.entries(p).map(([k,[x,y]]) => [k,[x+dx,y+dy]]));
+const SW = {le:'re',lh:'rh',re:'le',rh:'lh',lk:'rk',lf:'rf',rk:'lk',rf:'lf'};
+const mir = p => Object.fromEntries(Object.entries(p).map(([k,[x,y]]) => [SW[k]||k,[200-x,y]]));
+
+const SS   = D({h:[100,38],n:[100,54],p:[100,110],le:[100,82],lh:[103,106],lk:[99,145],lf:[96,180],rf:[108,180]});
+const SQ   = D({h:[102,72],n:[98,88],p:[76,134],le:[120,94],lh:[142,90],lk:[118,140],lf:[96,180],rf:[108,180]});
+const UP   = D({h:[162,118],n:[146,128],p:[100,146],le:[149,153],lh:[150,178],lk:[65,162],lf:[30,178]});
+const DOWN = {...UP,h:[162,150],n:[146,157],p:[100,163],le:[126,146],re:[130,147],lk:[65,170],rk:[69,171]};
+const PLANK= D({h:[158,132],n:[142,140],p:[100,152],le:[140,178],lh:[166,178],lk:[65,165],lf:[30,178]});
+const PIKE = D({h:[147,153],n:[136,140],p:[90,95],le:[146,160],lh:[156,178],lk:[66,137],lf:[42,178]});
+const Q    = D({h:[160,112],n:[144,120],p:[84,122],le:[146,150],lh:[146,178],lk:[84,176],lf:[50,178]});
+const PR   = D({h:[160,164],n:[144,170],p:[92,172],le:[166,172],lh:[190,172],lk:[60,174],lf:[28,174]});
+const LIE  = D({h:[30,168],n:[46,172],p:[100,172],le:[70,174],lh:[94,176],lk:[134,138],lf:[160,178]});
+const HH   = {le:[36,156],lh:[30,160],re:[40,157],rh:[33,162]};           // hands behind head, lying
+const HINGE= D({h:[149,84],n:[134,90],p:[90,112],le:[134,112],lh:[134,134],lk:[99,146],lf:[96,180],rf:[108,180]});
+const HIPS = {le:[84,84],lh:[94,108],re:[116,84],rh:[106,108]};           // hands on hips, front
+const TPOSE= {le:[74,58],lh:[48,58],re:[126,58],rh:[152,58]};
+const WIDE = {lk:[80,145],lf:[66,180],rk:[120,145],rf:[134,180]};
+const LUNGE= {h:[100,66],n:[100,82],p:[100,136],le:[88,110],lh:[98,134],re:[112,110],rh:[102,134],
+              lk:[134,142],lf:[134,180],rk:[84,168],rf:[52,176]};
+const LUNGE_UP = P({le:[88,84],lh:[98,108],re:[112,84],rh:[102,108],lk:[100,145],lf:[98,180],rk:[102,145],rf:[104,180]});
+const GUARD= D({h:[100,38],n:[100,54],p:[100,110],le:[112,84],lh:[118,62],lk:[94,146],lf:[88,180],rk:[110,146],rf:[116,180]});
+const DIP  = D({h:[88,84],n:[88,100],p:[95,150],le:[76,136],lh:[66,172],lk:[130,140],lf:[150,178]});
+const VSIT = D({h:[62,102],n:[70,118],p:[100,172],le:[92,130],lh:[112,140],lk:[132,142],lf:[162,160]});
+const FLAT = D({h:[30,168],n:[46,172],p:[100,172],le:[70,174],lh:[94,176],lk:[138,168],lf:[176,166]});
+const BUG  = D({h:[30,168],n:[46,172],p:[100,172],le:[48,146],lh:[50,120],lk:[104,134],lf:[138,134]});
+const BIKE = {h:[42,152],n:[56,162],p:[100,172],le:[52,146],lh:[44,148],re:[56,147],rh:[47,150]};
+const SIDEL= {h:[78,58],n:[80,74],p:[84,128],le:[70,96],lh:[82,104],re:[92,96],rh:[84,104],
+              lk:[62,146],lf:[60,180],rk:[114,150],rf:[140,180]};
+const SKATE= {h:[70,52],n:[74,68],p:[84,120],le:[66,90],lh:[60,110],re:[96,92],rh:[104,112],
+              lk:[70,148],lf:[72,180],rk:[96,150],rf:[66,166]};
+const B_STAND = sh(SS,30,0);
+const B_CROUCH= D({h:[152,118],n:[140,128],p:[112,150],le:[148,154],lh:[152,178],lk:[142,150],lf:[126,178]});
+const B_JUMP  = {...sh(SS,30,-22),le:[134,30],lh:[136,4],re:[136,30],rh:[140,4]};
+const FF   = P({h:[100,50],n:[100,66],p:[100,118],le:[84,90],lh:[92,108],re:[116,90],rh:[108,108],
+                lk:[88,150],lf:[84,180],rk:[112,150],rf:[116,180]});
+const ROPE = P({le:[82,82],lh:[70,100],re:[118,82],rh:[130,100]});
+const CALF = P(HIPS);
+
+const x = (name, tip, ms, frames, extra) => ({name, tip, ms, frames, ...extra});
+
+const AREAS = [
+  {name:'Arms & Shoulders', list:[
+    x('Arm Circles','Arms out wide, small fast circles',180,[
+      P({...TPOSE,lh:[48,50],rh:[152,50]}),P({...TPOSE,lh:[42,58],rh:[158,58]}),
+      P({...TPOSE,lh:[48,66],rh:[152,66]}),P({...TPOSE,lh:[54,58],rh:[146,58]})]),
+    x('Tricep Dips','Hands behind you on the floor or a chair',800,[
+      DIP,{...DIP,h:[86,102],n:[86,118],p:[95,166],le:[62,138],re:[66,139]}]),
+    x('Shoulder Taps','Hips still, tap opposite shoulder',350,[
+      {...UP,le:[158,148],lh:[148,134]},UP,{...UP,re:[162,149],rh:[152,135]},UP]),
+    x('Pike Push-Ups','Hips high, lower your head between your hands',850,[
+      PIKE,{...PIKE,h:[154,168],n:[142,156],p:[92,100],le:[126,162],re:[130,163]}]),
+    x('Diamond Push-Ups','Hands together under your chest',850,[UP,DOWN]),
+    x('Shadow Boxing','Fast straight punches, stay light',200,[
+      GUARD,{...GUARD,le:[126,62],lh:[150,60]},GUARD,{...GUARD,re:[130,63],rh:[154,61]}]),
+    x('Overhead Press','Grab two bottles and press them overhead',700,[
+      P({le:[78,74],lh:[78,50],re:[122,74],rh:[122,50]}),P({le:[84,36],lh:[86,10],re:[116,36],rh:[114,10]})]),
+    x('Plank Up-Downs','Forearms to hands and back down',800,[PLANK,UP]),
+    x('Lateral Raises','Lift straight arms to shoulder height',800,[S,P(TPOSE)]),
+    x('Bicep Curls','Elbows pinned to your sides, squeeze at the top',700,[
+      P({le:[86,82],lh:[84,108],re:[114,82],rh:[116,108]}),P({le:[86,82],lh:[84,58],re:[114,82],rh:[116,58]})]),
+  ]},
+  {name:'Chest & Back', list:[
+    x('Push-Ups','Straight line from head to heels',800,[UP,DOWN]),
+    x('Wide Push-Ups','Hands wider than your shoulders',900,[
+      {...UP,lh:[158,178],rh:[164,178]},{...DOWN,lh:[158,178],rh:[164,178]}]),
+    x('Knee Push-Ups','Knees down, chest to the floor',800,[
+      {...UP,p:[100,150],lk:[62,176],lf:[36,158],rk:[66,177],rf:[40,160]},
+      {...DOWN,p:[100,165],lk:[62,176],lf:[36,158],rk:[66,177],rf:[40,160]}]),
+    x('Push-Up Hold','Hold at the bottom — don\'t touch the floor',1500,[DOWN,{...DOWN,p:[100,161]}]),
+    x('Inchworms','Walk your hands out to a plank and back',600,[
+      sh(SS,-56,0),D({h:[70,150],n:[66,134],p:[50,96],le:[70,158],lh:[72,178],lk:[46,137],lf:[42,178]}),
+      PIKE,UP,PIKE,D({h:[70,150],n:[66,134],p:[50,96],le:[70,158],lh:[72,178],lk:[46,137],lf:[42,178]})]),
+    x('Superman','Lift arms, chest and legs off the floor',900,[
+      PR,D({h:[160,150],n:[144,160],p:[92,172],le:[166,152],lh:[190,146],lk:[60,168],lf:[28,156]})]),
+    x('Swimmers','Flutter opposite arm and leg',300,[
+      {...PR,h:[160,156],n:[144,164],le:[166,154],lh:[190,146],rk:[60,168],rf:[28,154]},
+      {...PR,h:[160,156],n:[144,164],re:[166,154],rh:[190,146],lk:[60,168],lf:[28,154]}]),
+    x('Bird Dog','Reach opposite arm and leg long',700,[
+      Q,{...Q,le:[170,116],lh:[192,112],rk:[56,122],rf:[26,120]},
+      Q,{...Q,re:[170,116],rh:[192,112],lk:[56,122],lf:[26,120]}]),
+    x('Good Mornings','Hands behind head, hinge with a flat back',900,[
+      {...SS,le:[114,50],lh:[104,42],re:[116,52],rh:[106,44]},
+      {...HINGE,le:[148,100],lh:[152,86],re:[150,102],rh:[154,88]}]),
+    x('Bent-Over Rows','Grab two bottles, pull elbows to the ceiling',700,[
+      HINGE,{...HINGE,le:[118,84],lh:[130,104],re:[122,85],rh:[134,105]}]),
+  ]},
+  {name:'Core', list:[
+    x('Plank','Hold still — squeeze your core',1500,[PLANK,{...PLANK,p:[100,149]}]),
+    x('Sit-Ups','Curl up slowly, lower with control',1000,[
+      {...LIE,...HH},{...LIE,h:[94,102],n:[90,120],le:[106,112],lh:[100,100],re:[108,115],rh:[102,103]}]),
+    x('Crunches','Lift your shoulder blades, chin off chest',650,[
+      {...LIE,...HH},{...LIE,h:[44,150],n:[56,160],le:[52,144],lh:[44,146],re:[56,145],rh:[47,148]}]),
+    x('Bicycle Crunches','Elbow to opposite knee, keep pedalling',450,[
+      {...BIKE,lk:[112,140],lf:[140,138],rk:[140,160],rf:[176,154]},
+      {...BIKE,rk:[112,140],rf:[140,138],lk:[140,160],lf:[176,154]}]),
+    x('Leg Raises','Lower back pressed into the floor',1100,[
+      FLAT,{...FLAT,lk:[104,134],lf:[108,96],rk:[108,135],rf:[112,97]}]),
+    x('Flutter Kicks','Small fast kicks, legs just off the floor',250,[
+      {...FLAT,lk:[138,160],lf:[176,150]},{...FLAT,lk:[138,168],lf:[176,168],rk:[142,160],rf:[180,150]}]),
+    x('Russian Twists','Lean back and twist side to side',450,[
+      VSIT,{...VSIT,le:[80,138],lh:[84,156],re:[84,139],rh:[88,157]}]),
+    x('Mountain Climbers','Fast knees, hips low',320,[
+      {...UP,lk:[112,158],lf:[84,170]},{...UP,rk:[112,158],rf:[84,170]}]),
+    x('V-Ups','Reach your hands to your toes',900,[
+      D({h:[30,168],n:[46,172],p:[100,172],le:[26,174],lh:[6,174],lk:[138,172],lf:[176,172]}),
+      D({h:[70,112],n:[76,128],p:[100,172],le:[98,116],lh:[120,104],lk:[122,132],lf:[142,94]})]),
+    x('Dead Bug','Lower opposite arm and leg, back stays flat',700,[
+      BUG,{...BUG,le:[28,170],lh:[8,168],rk:[138,166],rf:[176,164]},
+      BUG,{...BUG,re:[28,170],rh:[8,168],lk:[138,166],lf:[176,164]}]),
+  ]},
+  {name:'Glutes & Legs', list:[
+    x('Squats','Chest up, sit back into your heels',900,[SS,SQ]),
+    x('Sumo Squats','Wide stance, toes out, knees over toes',900,[
+      P({...WIDE,le:[86,80],lh:[98,92],re:[114,80],rh:[102,92]}),
+      {h:[100,68],n:[100,84],p:[100,138],le:[86,108],lh:[98,120],re:[114,108],rh:[102,120],
+       lk:[64,142],lf:[66,180],rk:[136,142],rf:[134,180]}]),
+    x('Squat Pulses','Stay low, tiny pulses',350,[
+      SQ,{...SQ,h:[103,63],n:[99,79],p:[80,124],le:[120,86],lh:[142,82],re:[124,87],rh:[146,83]}]),
+    x('Jump Squats','Explode up, land soft',450,[SQ,sh(SS,0,-24)]),
+    x('Lunges','Alternate legs, back knee towards the floor',900,[
+      LUNGE_UP,LUNGE,LUNGE_UP,{...LUNGE,lk:LUNGE.rk,lf:LUNGE.rf,rk:LUNGE.lk,rf:LUNGE.lf}]),
+    x('Side Lunges','Step wide, sit into one hip',800,[S,SIDEL,S,mir(SIDEL)]),
+    x('Glute Bridges','Drive your hips up and squeeze',900,[
+      {...LIE,lk:[138,140],lf:[150,178],rk:[142,141],rf:[154,178]},
+      {...LIE,p:[100,142],lk:[140,136],lf:[150,178],rk:[144,137],rf:[154,178]}]),
+    x('Donkey Kicks','Kick one heel to the ceiling — swap halfway',700,[
+      Q,{...Q,lk:[56,120],lf:[58,86]}]),
+    x('Wall Sit','Back flat on the wall, thighs parallel',1500,[
+      D({h:[72,74],n:[72,90],p:[72,140],le:[78,116],lh:[98,134],lk:[114,140],lf:[114,180]}),
+      D({h:[72,75],n:[72,91],p:[72,141],le:[78,117],lh:[98,135],lk:[114,140],lf:[114,180]})],{wall:60}),
+    x('Calf Raises','Up onto your toes, slow on the way down',600,[
+      CALF,{...sh(CALF,0,-9),lf:[90,180],rf:[110,180]}]),
+  ]},
+  {name:'Cardio', list:[
+    x('Jumping Jacks','Light on your feet, arms all the way up',450,[
+      S,P({...WIDE,le:[76,44],lh:[70,18],re:[124,44],rh:[130,18]})]),
+    x('High Knees','Drive your knees up to hip height',220,[
+      P({lk:[90,108],lf:[92,142],re:[118,76],rh:[112,56]}),S,
+      P({rk:[110,108],rf:[108,142],le:[82,76],lh:[88,56]}),S]),
+    x('Butt Kicks','Heels to your glutes, quick feet',220,[
+      {...SS,lf:[78,128]},SS,{...SS,rf:[82,129]},SS]),
+    x('Burpees','Down to a plank, back up, jump',420,[B_STAND,B_CROUCH,UP,B_CROUCH,B_JUMP]),
+    x('Skaters','Bound side to side, land on one leg',600,[SKATE,mir(SKATE)]),
+    x('Invisible Jump Rope','Small bounces, wrists turning',200,[ROPE,sh(ROPE,0,-12)]),
+    x('Star Jumps','Crouch, then explode into a star',450,[
+      {h:[100,62],n:[100,78],p:[100,130],le:[84,102],lh:[90,126],re:[116,102],rh:[110,126],
+       lk:[84,150],lf:[90,180],rk:[116,150],rf:[110,180]},
+      {h:[100,20],n:[100,36],p:[100,92],le:[74,24],lh:[52,6],re:[126,24],rh:[148,6],
+       lk:[78,124],lf:[58,156],rk:[122,124],rf:[142,156]}]),
+    x('Fast Feet','Stay low, feet as fast as you can',130,[
+      {...FF,lk:[88,142],lf:[84,168]},{...FF,rk:[112,142],rf:[116,168]}]),
+    x('Seal Jacks','Clap in front as your feet jump in',450,[
+      P({le:[88,74],lh:[98,64],re:[112,74],rh:[102,64]}),P({...WIDE,...TPOSE})]),
+    x('Tuck Jumps','Jump and pull your knees to your chest',480,[
+      SQ,D({h:[100,14],n:[100,30],p:[100,84],le:[112,56],lh:[124,76],lk:[122,84],lf:[112,116]})]),
+  ]},
+];
+AREAS.forEach(a => a.list.forEach(e => e.area = a.name));
+
+const $ = id => document.getElementById(id);
+const show = id => document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+
+// ---- Figure rendering ----
+function joints(ex, t) {
+  const f = ex.frames, pos = t / ex.ms, i = Math.floor(pos) % f.length;
+  const k = .5 - .5 * Math.cos(Math.PI * (pos % 1));
+  const a = f[i], b = f[(i + 1) % f.length], j = {};
+  for (const key in S) j[key] = [a[key][0] + (b[key][0] - a[key][0]) * k, a[key][1] + (b[key][1] - a[key][1]) * k];
+  return j;
+}
+function figSVG(j, ex, bare) {
+  const line = (cls, ...keys) => `<polyline class="${cls}" points="${keys.map(q => j[q].map(v => v.toFixed(1)).join(',')).join(' ')}"/>`;
+  return (bare ? '' : `<line class="floor" x1="10" y1="188" x2="190" y2="188"/>` +
+      (ex.wall ? `<line class="floor" x1="${ex.wall}" y1="30" x2="${ex.wall}" y2="188"/>` : '')) +
+    line('back','p','rk','rf') + line('back','n','re','rh') + line('','n','p') +
+    line('','p','lk','lf') + line('','n','le','lh') +
+    `<circle class="head" r="13" cx="${j.h[0].toFixed(1)}" cy="${j.h[1].toFixed(1)}"/>`;
+}
+
+// ---- Wheel: one segment per body section, toggled with the chips ----
+const R = 150;
+const enabled = AREAS.map(() => true);
+let segs = [], rotation = 0, current = null, lastName = '', audio = null;
+const pt = a => { const r = a * Math.PI / 180; return [R * Math.sin(r), -R * Math.cos(r)].map(v => v.toFixed(2)); };
+
+// Each section gets its own colour; the wheel shows 4 exercises per section
+// (more per section when some are switched off, so it always stays full).
+const ACOL = [['#b8f34d','#17163a'],['#ffffff','#17163a'],['#c9b8ff','#17163a'],['#8fd3ff','#17163a'],['#6c4bef','#ffffff']];
+AREAS.forEach((a, i) => [a.fill, a.ink] = ACOL[i]);
+const shuffle = l => l.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(v => v[1]);
+
+function buildWheel() {
+  const on = AREAS.filter((_, i) => enabled[i]);
+  const per = Math.min(10, Math.floor(20 / on.length));
+  segs = on.flatMap(a => shuffle(a.list.filter(e => e.name !== lastName)).slice(0, per));
+  const n = segs.length, SEG = 360 / n;
+  $('wheel').innerHTML = segs.map((e, i) => {
+    const a0 = i * SEG, mid = a0 + SEG / 2, a = AREAS.find(q => q.name === e.area);
+    return `<path d="M0,0 L${pt(a0)} A${R},${R} 0 0 1 ${pt(a0 + SEG)} Z" fill="${a.fill}" stroke="var(--bg)" stroke-width="1.5"/>
+      <text fill="${a.ink}" transform="rotate(${mid - 90})" x="88" text-anchor="middle" dominant-baseline="central">${e.name}</text>`;
+  }).join('') + `<circle r="153" fill="none" stroke="var(--bg)" stroke-width="7"/>
+    <circle r="20" fill="var(--bg)"/><circle r="9" fill="var(--accent)"/>`;
+}
+AREAS.forEach((a, i) => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.textContent = a.name; b.setAttribute('aria-pressed', 'true');
+  b.style.setProperty('--c', a.fill);
+  b.onclick = () => {
+    if ($('spinBtn').disabled) return;
+    if (enabled[i] && enabled.filter(Boolean).length === 1) return; // keep at least one
+    enabled[i] = !enabled[i]; b.setAttribute('aria-pressed', enabled[i]);
+    buildWheel();
+  };
+  $('chips').appendChild(b);
+});
+buildWheel();
+
+$('spinBtn').onclick = () => {
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+  $('spinBtn').disabled = true;
+  const n = segs.length, SEG = 360 / n, i = Math.floor(Math.random() * n);
+  const target = 360 - (i * SEG + SEG / 2) + (Math.random() - .5) * SEG * .7;
+  rotation = Math.ceil(rotation / 360) * 360 + 360 * 5 + target;
+  $('wheel').style.transform = `rotate(${rotation}deg)`;
+  const ex = segs[i];
+  setTimeout(() => { $('spinBtn').disabled = false; startWorkout(ex); }, 4900);
+};
+
+// ---- Workout ----
+let remaining = 0, endAt = 0, paused = false, started = false, raf = 0, animT = 0, lastTs = 0, wake = null;
+const CIRC = 2 * Math.PI * 140;
+$('ring').style.strokeDasharray = CIRC;
+
+function startWorkout(ex) {
+  current = ex; lastName = ex.name;
+  remaining = DURATION * 1000; paused = false; started = false; animT = 0; lastTs = 0;
+  endAt = performance.now() + remaining;
+  $('exArea').textContent = ex.area; $('exName').textContent = ex.name; $('exTip').textContent = ex.tip;
+  $('pauseBtn').textContent = 'Start';   // countdown waits for the user
+  show('vWork');
+  navigator.wakeLock?.request('screen').then(w => wake = w).catch(() => {});
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+}
+
+function tick(ts) {
+  const dt = lastTs ? ts - lastTs : 0; lastTs = ts;
+  if (!paused) { animT += dt; if (started) remaining = Math.max(0, endAt - performance.now()); }
+  $('fig').innerHTML = figSVG(joints(current, animT), current);
+  const secs = Math.ceil(remaining / 1000);
+  $('time').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  $('ring').style.strokeDashoffset = CIRC * (1 - remaining / (DURATION * 1000));
+  if (remaining <= 0) return finish();
+  raf = requestAnimationFrame(tick);
+}
+
+$('pauseBtn').onclick = () => {
+  if (!started) { started = true; endAt = performance.now() + remaining; $('pauseBtn').textContent = 'Pause'; return; }
+  paused = !paused;
+  if (!paused) endAt = performance.now() + remaining;
+  $('pauseBtn').textContent = paused ? 'Resume' : 'Pause';
+};
+function stop() { cancelAnimationFrame(raf); wake?.release?.().catch(() => {}); wake = null; }
+$('quitBtn').onclick = () => { stop(); buildWheel(); show('vSpin'); };
+$('againBtn').onclick = () => { buildWheel(); show('vSpin'); };
+
+function finish() {
+  stop(); beep();
+  $('doneMsg').textContent = `60 seconds of ${current.name.toLowerCase()} done. One step closer to your dream body.`;
+  show('vDone');
+}
+function beep() {
+  if (!audio) return;
+  [0, .25, .5].forEach((d, n) => {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = n === 2 ? 1175 : 880; o.connect(g); g.connect(audio.destination);
+    g.gain.setValueAtTime(.2, audio.currentTime + d);
+    g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + d + .22);
+    o.start(audio.currentTime + d); o.stop(audio.currentTime + d + .24);
+  });
+}
+
+// ---- dev aid: ?gallery draws the first two key poses of every exercise ----
+if (location.search.includes('gallery')) {
+  document.querySelector('main').className = 'gal';
+  document.querySelector('main').style.maxWidth = 'none';
+  document.querySelector('main').innerHTML = '<div id="gallery">' + AREAS.flatMap(a => a.list).map(e =>
+    `<div><svg class="fig" viewBox="0 0 200 200">${figSVG(e.frames[0], e)}<g class="ghostfig">${figSVG(e.frames[1], e, true)}</g></svg>${e.name}</div>`
+  ).join('') + '</div>';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "Dream Body",
+  "short_name": "Dream Body",
+  "description": "Spin the wheel for a 60-second home workout.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#4f63e0",
+  "theme_color": "#4f63e0",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

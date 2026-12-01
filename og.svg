@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f63e0"/><stop offset="0.5" stop-color="#6c4bef"/><stop offset="0.8" stop-color="#8a5cf6"/><stop offset="1.25" stop-color="#b8f34d"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#5b7be8"/><stop offset="0.6" stop-color="#7a5cf5"/><stop offset="1" stop-color="#b08cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- wheel -->
+  <g transform="translate(905,315)">
+    <circle r="235" fill="#17163a"/>
+    <g stroke="#17163a" stroke-width="4">
+      <path d="M0,0 L0,-222 A222,222 0 0 1 211.1,-68.6 Z" fill="#b8f34d"/>
+      <path d="M0,0 L211.1,-68.6 A222,222 0 0 1 130.5,179.6 Z" fill="#ffffff"/>
+      <path d="M0,0 L130.5,179.6 A222,222 0 0 1 -130.5,179.6 Z" fill="#c9b8ff"/>
+      <path d="M0,0 L-130.5,179.6 A222,222 0 0 1 -211.1,-68.6 Z" fill="#8fd3ff"/>
+      <path d="M0,0 L-211.1,-68.6 A222,222 0 0 1 0,-222 Z" fill="#6c4bef"/>
+    </g>
+    <circle r="34" fill="#17163a"/><circle r="15" fill="#b8f34d"/>
+    <path d="M-26,-262 L26,-262 L0,-212 Z" fill="#ffffff"/>
+  </g>
+  <!-- logo + copy -->
+  <rect x="80" y="92" width="96" height="96" rx="24" fill="url(#g)" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/>
+  <text x="128" y="162" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="56" fill="#b8f34d">DB</text>
+  <text x="80" y="300" font-family="Anton, Impact, sans-serif" font-size="64" fill="#ffffff">GET YOUR</text>
+  <text x="80" y="420" font-family="Anton, Impact, sans-serif" font-size="116" fill="#b8f34d">DREAM BODY</text>
+  <rect x="80" y="476" width="520" height="62" rx="31" fill="#17163a"/>
+  <text x="340" y="517" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="27" fill="#ffffff">Spin for a 60-second home workout</text>
+</svg>
